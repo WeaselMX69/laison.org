@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050a12">
+<meta name="description" content="LAiSON — Layering Artificial Intelligence Systems Over Networks. Independent technology, telecommunications, interoperability, and human-centered intelligence.">
+<meta name="keywords" content="LAiSON, artificial intelligence, telecommunications, interoperability, Gemma, Linux, privacy, open systems">
+<meta name="author" content="LAiSON Corporation">
+<link rel="canonical" href="https://laison.org/">
+<link rel="icon" href="/favicon.ico">
+<title>LAiSON | Technology That Connects</title>
+<meta property="og:title" content="LAiSON | Technology That Connects">
+<meta property="og:description" content="Layering Artificial Intelligence Systems Over Networks. Technology should serve people.">
+<meta property="og:url" content="https://laison.org/">
+<meta property="og:type" content="website">
+
+<style>
+:root {
+  --bg:#050a12;
+  --panel:#0b1421;
+  --panel2:#0e1b2b;
+  --cyan:#42e8ff;
+  --blue:#438bff;
+  --green:#63f5bd;
+  --text:#e8f4ff;
+  --muted:#91a8bd;
+  --line:rgba(91,207,255,.19);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.65;
+}
+a{color:var(--cyan);text-decoration:none}
+a:hover{color:white}
+button{font:inherit;cursor:pointer}
+.container{width:min(1160px,calc(100% - 40px));margin:auto}
+.grid-bg{
+  background-image:
+  linear-gradient(rgba(66,232,255,.035) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(66,232,255,.035) 1px,transparent 1px);
+  background-size:42px 42px;
+}
+#intro{
+  position:fixed;inset:0;z-index:1000;background:#030811;
+  display:flex;align-items:center;justify-content:center;
+  padding:24px;text-align:center;
+  transition:opacity 1s ease,visibility 1s ease;
+}
+#intro.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.intro-inner{width:min(760px,100%)}
+.intro-brand{
+  font-family:ui-monospace,monospace;
+  letter-spacing:.22em;color:var(--cyan);font-size:13px;
+  margin-bottom:40px;
+}
+.intro-name{
+  font-family:ui-monospace,monospace;
+  font-size:clamp(34px,8vw,76px);font-weight:800;
+  letter-spacing:.07em;color:white;
+  text-shadow:0 0 30px rgba(66,232,255,.35);
+  opacity:0;transform:translateY(15px);
+  transition:opacity 1.1s ease,transform 1.1s ease;
+}
+.intro-name.show{opacity:1;transform:translateY(0)}
+.intro-sub{
+  color:var(--green);font-family:ui-monospace,monospace;
+  letter-spacing:.24em;font-size:12px;margin-top:12px;
+  opacity:0;transition:opacity .8s ease;
+}
+.intro-sub.show{opacity:1}
+.intro-progress{
+  height:2px;background:#142438;margin:42px auto 0;
+  max-width:300px;overflow:hidden;
+}
+.intro-progress span{
+  display:block;width:0;height:100%;background:var(--cyan);
+  transition:width 2s linear;
+}
+#intro-choice{display:none;margin-top:32px}
+#intro-choice.show{display:block;animation:fade .8s ease}
+.intro-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid var(--cyan);padding:12px 22px;
+  color:var(--cyan);background:rgba(66,232,255,.06);
+  border-radius:3px;font-weight:750;letter-spacing:.08em;
+  text-transform:uppercase;font-size:12px;
+  transition:.2s;
+}
+.btn:hover{background:var(--cyan);color:#031018;box-shadow:0 0 24px rgba(66,232,255,.25)}
+.btn.primary{background:var(--cyan);color:#031018}
+.btn.primary:hover{background:white}
+#intro-video{display:none;margin:28px auto 0;max-width:760px}
+#intro-video.show{display:block}
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.skip-intro{
+  position:absolute;right:22px;bottom:18px;
+  background:transparent;border:0;color:#7892a9;
+  font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+}
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(5,10,18,.91);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:23px;font-weight:900;letter-spacing:.12em;color:white}
+.logo span{color:var(--cyan)}
+nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+nav a{font-size:12px;color:#b4c7d9;letter-spacing:.08em;text-transform:uppercase}
+nav a:hover{color:var(--cyan)}
+.hero{
+  min-height:660px;display:flex;align-items:center;
+  padding:100px 0 90px;position:relative;overflow:hidden;
+}
+.hero:after{
+  content:"";position:absolute;width:650px;height:650px;
+  border:1px solid rgba(66,232,255,.12);border-radius:50%;
+  right:-180px;top:30px;box-shadow:0 0 0 55px rgba(66,232,255,.018),0 0 0 110px rgba(66,232,255,.012);
+}
+.eyebrow{
+  color:var(--green);font:12px ui-monospace,monospace;
+  letter-spacing:.22em;text-transform:uppercase;
+}
+h1{
+  font-size:clamp(48px,8vw,92px);line-height:1.02;
+  letter-spacing:-.055em;margin:22px 0;
+  max-width:850px;
+}
+h1 span{color:var(--cyan)}
+.hero-copy{font-size:19px;color:#a8bdcf;max-width:680px}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}
+.hero-terminal{
+  margin-top:58px;max-width:660px;
+  border:1px solid var(--line);background:rgba(7,17,29,.86);
+  padding:18px 22px;border-radius:5px;
+  font:12px/2 ui-monospace,monospace;color:#8ca8bd;
+}
+.terminal-top{color:var(--cyan);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:8px}
+.green{color:var(--green)}
+section{padding:92px 0;border-top:1px solid var(--line)}
+.section-label{
+  color:var(--green);font:11px ui-monospace,monospace;
+  letter-spacing:.22em;text-transform:uppercase;
+}
+h2{font-size:clamp(32px,5vw,52px);line-height:1.12;letter-spacing:-.035em;margin:12px 0 20px}
+.section-intro{max-width:760px;color:var(--muted);font-size:17px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:38px}
+.card{
+  border:1px solid var(--line);background:linear-gradient(145deg,var(--panel),#07101a);
+  padding:25px;min-height:210px;border-radius:5px;
+  transition:transform .2s,border-color .2s;
+}
+.card:hover{transform:translateY(-4px);border-color:var(--cyan)}
+.card .symbol{font:24px ui-monospace,monospace;color:var(--cyan)}
+.card h3{font-size:19px;margin:14px 0 8px}
+.card p{color:var(--muted);font-size:14px;margin:0}
+.doc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:32px}
+.doc{
+  border:1px solid var(--line);padding:20px;background:var(--panel);
+  border-radius:4px;display:block;transition:.2s;
+}
+.doc:hover{border-color:var(--cyan);background:var(--panel2)}
+.doc strong{display:block;color:white;margin-bottom:5px}
+.doc small{color:var(--muted)}
+.social-panel{
+  border:1px solid rgba(99,245,189,.3);
+  background:linear-gradient(120deg,rgba(14,40,48,.8),rgba(9,18,31,.9));
+  padding:35px;border-radius:5px;margin-top:35px;
+}
+.social-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.social-tags span{
+  border:1px solid rgba(99,245,189,.35);color:var(--green);
+  padding:7px 12px;font:11px ui-monospace,monospace;
+  letter-spacing:.08em;
+}
+.coming-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+.coming{
+  border:1px dashed rgba(66,232,255,.35);padding:26px;
+  background:rgba(10,22,35,.65);
+}
+.coming small{color:var(--green);font:11px ui-monospace,monospace;letter-spacing:.18em}
+.coming h3{font-size:25px;margin:8px 0}
+.coming p{color:var(--muted);font-size:14px}
+.counter{
+  display:inline-flex;align-items:center;gap:12px;
+  padding:12px 16px;border:1px solid var(--line);
+  background:#02070d;margin-top:25px;
+  font:12px ui-monospace,monospace;color:var(--muted);
+}
+.counter-display{
+  color:var(--green);background:#07170f;
+  border:1px solid rgba(99,245,189,.25);
+  padding:5px 9px;letter-spacing:.18em;
+  font-size:17px;text-shadow:0 0 9px rgba(99,245,189,.55);
+}
+.clock{
+  display:inline-block;margin-left:12px;color:var(--cyan);
+  font:14px ui-monospace,monospace;
+}
+footer{border-top:1px solid var(--line);padding:40px 0 55px;color:var(--muted);font-size:12px}
+.footer-row{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
+.footer-links{display:flex;gap:17px;flex-wrap:wrap}
+footer a{color:#9ab3c8}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:800px){
+  nav{gap:10px}
+  nav a{font-size:10px}
+  .cards,.doc-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px){
+  .container{width:min(100% - 28px,1160px)}
+  .nav{height:auto;min-height:68px;align-items:flex-start;padding:16px 0;flex-direction:column}
+  nav{gap:13px}
+  .hero{min-height:570px;padding:75px 0}
+  .cards,.doc-grid,.coming-grid{grid-template-columns:1fr}
+  section{padding:68px 0}
+  .social-panel{padding:23px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro" aria-label="LAiSON introduction">
+  <div class="intro-inner">
+    <div class="intro-brand">AN INDEPENDENT TECHNOLOGY INITIATIVE</div>
+    <div id="intro-name" class="intro-name">lucysflock.com</div>
+    <div id="intro-sub" class="intro-sub">COMING SOON</div>
+    <div class="intro-progress"><span id="progress"></span></div>
+
+    <div id="intro-choice">
+      <div class="intro-brand">WELCOME TO LAiSON</div>
+      <div class="intro-actions">
+        <button class="btn primary" id="play-video">Play Introduction</button>
+        <button class="btn" id="continue-home">Continue to Homepage</button>
+      </div>
+      <div id="intro-video">
+        <div class="video-frame">
+          <iframe id="youtube-frame"
+            title="LAiSON introduction video"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen></iframe>
+        </div>
+        <div class="intro-actions">
+          <button class="btn primary" id="video-continue">Continue to Homepage</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="skip-intro" id="skip-intro">Skip introduction →</button>
+</div>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="/">LAi<span>SON</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#systems">Systems</a>
+      <a href="#platform">Social Platform</a>
+      <a href="#projects">Projects</a>
+      <a href="/vision.html">Vision</a>
+      <a href="/business-plan.html">Business Plan</a>
+      <a href="/constitution.html">Constitution</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero grid-bg">
+  <div class="container">
+    <div class="eyebrow">Layering Artificial Intelligence Systems Over Networks</div>
+    <h1>Technology should <span>connect us.</span><br>Not control us.</h1>
+    <p class="hero-copy">
+      LAiSON is an independent technology and telecommunications initiative
+      building interoperable systems, practical artificial intelligence,
+      and infrastructure designed to put people before platforms.
+    </p>
+    <div class="hero-actions">
+      <a class="btn primary" href="/vision.html">Explore the Vision</a>
+      <a class="btn" href="/business-plan.html">Business Plan</a>
+      <a class="btn" href="/constitution.html">Our Constitution</a>
+    </div>
+    <div class="hero-terminal">
+      <div class="terminal-top">LAiSON // SYSTEM PRINCIPLES</div>
+      <div><span class="green">[01]</span> Open systems. Interoperable networks.</div>
+      <div><span class="green">[02]</span> Privacy, consent, and human autonomy.</div>
+      <div><span class="green">[03]</span> Intelligence that assists, never replaces accountability.</div>
+      <div><span class="green">[04]</span> Infrastructure built for durable public value.</div>
+    </div>
+  </div>
+</section>
+
+<section id="systems">
+  <div class="container">
+    <div class="section-label">01 / The infrastructure</div>
+    <h2>One connected vision.<br>Many practical applications.</h2>
+    <p class="section-intro">
+      LAiSON brings software engineering, telecommunications, artificial
+      intelligence, and real-world services together through systems that
+      can communicate, cooperate, and evolve without surrendering control
+      to a single platform.
+    </p>
+    <div class="cards">
+      <article class="card">
+        <div class="symbol">01 //</div>
+        <h3>Artificial Intelligence</h3>
+        <p>Local-first AI, Gemma-based assistance, deterministic workflows,
+        responsible automation, and human-directed decision support.</p>
+      </article>
+      <article class="card">
+        <div class="symbol">02 //</div>
+        <h3>Telecommunications</h3>
+        <p>Network services, voice, messaging, accessibility, and
+        communications infrastructure built around interoperability.</p>
+      </article>
+      <article class="card">
+        <div class="symbol">03 //</div>
+        <h3>Software & Systems</h3>
+        <p>Linux, native technologies, databases, web applications,
+        secure services, and maintainable infrastructure.</p>
+      </article>
+      <article class="card">
+        <div class="symbol">04 //</div>
+        <h3>Financial Services</h3>
+        <p>Practical tools for financial access, responsible information,
+        business operations, and connected services.</p>
+      </article>
+      <article class="card">
+        <div class="symbol">05 //</div>
+        <h3>Public Infrastructure</h3>
+        <p>Technology concepts for government, emergency services,
+        healthcare, mobility, and community needs.</p>
+      </article>
+      <article class="card">
+        <div class="symbol">06 //</div>
+        <h3>Connected Communities</h3>
+        <p>Systems that help people, organizations, and services
+        communicate without unnecessary gatekeepers.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="platform">
+  <div class="container">
+    <div class="section-label">02 / Social intelligence</div>
+    <h2>Social networking,<br>with the human back in it.</h2>
+    <p class="section-intro">
+      Imagine the best parts of music discovery, video, personal media,
+      and social networking brought together—without building another
+      infinite-scroll attention machine.
+    </p>
+    <div class="social-panel">
+      <div class="eyebrow">A different kind of social graph</div>
+      <h2 style="font-size:clamp(28px,4vw,42px)">Friends. Friendemies. Real choice.</h2>
+      <p class="section-intro">
+        Relationships are more than a binary follow button. People should
+        be able to define their own connections, boundaries, communities,
+        and levels of trust. Gemma can help discover shared interests and
+        suggest connections, while people remain in control.
+      </p>
+      <div class="social-tags">
+        <span>MUSIC DISCOVERY</span>
+        <span>VIDEO</span>
+        <span>PERSONAL MEDIA</span>
+        <span>COMMUNITIES</span>
+        <span>FRIENDS</span>
+        <span>FRIENDEMIES</span>
+        <span>USER CONTROL</span>
+        <span>NO ADDICTIVE FEED</span>
+      </div>
+      <p style="color:var(--muted);font-size:14px;margin-top:25px">
+        PostgreSQL remains the authority for accounts, identity, permissions,
+        and relationships. Optional Spotify integration can provide
+        user-authorized music signals for Gemma to analyze and use in
+        connection suggestions. Spotify is not the identity authority.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <div class="section-label">03 / Selected work</div>
+    <h2>Ideas becoming systems.</h2>
+    <p class="section-intro">
+      LAiSON's projects explore how connected technology can serve
+      practical needs across business, communities, and everyday life.
+    </p>
+    <div class="cards">
+      <a class="card" href="/k9-health-bot.html">
+        <div class="symbol">DGF //</div>
+        <h3>Dog-Gone-Fit-D.I.™</h3>
+        <p>Adventure hikes, canine activity, provider communications,
+        and AI-assisted service workflows.</p>
+      </a>
+      <a class="card" href="/newsletter/">
+        <div class="symbol">WL //</div>
+        <h3>LAiSON Wealth Letter</h3>
+        <p>Financial information, research, and ideas for informed
+        decision-making.</p>
+      </a>
+      <a class="card" href="/vision.html">
+        <div class="symbol">SYS //</div>
+        <h3>Connected Infrastructure</h3>
+        <p>A long-term vision for interoperable systems and
+        communications across industries.</p>
+      </a>
+    </div>
+    <div class="coming-grid">
+      <div class="coming">
+        <small>PROJECT IN DEVELOPMENT</small>
+        <h3>Lucy's Flock</h3>
+        <p>Community and flock-oriented services. The project is coming soon.</p>
+        <a href="https://lucysflock.com">lucysflock.com ↗</a>
+      </div>
+      <div class="coming">
+        <small>PROJECT IN DEVELOPMENT</small>
+        <h3>TOAD</h3>
+        <p>A future LAiSON-connected project. More information coming soon.</p>
+        <a href="https://toad.com">toad.com ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="documents">
+  <div class="container">
+    <div class="section-label">04 / Foundation</div>
+    <h2>Read what we're building.</h2>
+    <p class="section-intro">
+      The vision, constitution, and business plan describe the purpose,
+      principles, and strategic direction behind LAiSON.
+    </p>
+    <div class="doc-grid">
+      <a class="doc" href="/vision.html">
+        <strong>Our Vision</strong><small>The long-term mission and direction.</small>
+      </a>
+      <a class="doc" href="/constitution.html">
+        <strong>LAiSON Constitution</strong><small>Principles, rights, and responsibilities.</small>
+      </a>
+      <a class="doc" href="/business-plan.html">
+        <strong>Strategic Business Plan</strong><small>Divisions, strategy, and growth.</small>
+      </a>
+      <a class="doc" href="/TD.html">
+        <strong>Technical Overview</strong><small>Technology and system documentation.</small>
+      </a>
+      <a class="doc" href="/SA.html">
+        <strong>Shareholder Agreement</strong><small>Corporate documentation.</small>
+      </a>
+      <a class="doc" href="/newsletter/">
+        <strong>Wealth Letter</strong><small>Research and financial publication.</small>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="section-label">05 / Connect</div>
+    <h2>Build something that matters.</h2>
+    <p class="section-intro">
+      LAiSON is interested in thoughtful collaboration, practical
+      innovation, and technology that creates lasting value.
+    </p>
+    <div class="hero-actions">
+      <a class="btn primary" href="mailto:creator@laison.org">Contact LAiSON</a>
+      <a class="btn" href="/jobs/">Opportunities</a>
+    </div>
+    <div class="counter">
+      <span>LOCAL VISITS</span>
+      <span class="counter-display" id="visit-count">000001</span>
+      <span class="clock" id="clock">00:00:00</span>
+    </div>
+    <p style="font-size:11px;color:#71879a">
+      The visit counter records visits on this browser. A shared,
+      site-wide visitor count requires a server-side counter.
+    </p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container footer-row">
+    <div>
+      <div class="logo">LAi<span>SON</span></div>
+      <p>Layering Artificial Intelligence Systems Over Networks</p>
+      <p>© <span id="year"></span> LAiSON Corporation</p>
+    </div>
+    <div class="footer-links">
+      <a href="/vision.html">Vision</a>
+      <a href="/business-plan.html">Business Plan</a>
+      <a href="/constitution.html">Constitution</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+      <a href="/refund.html">Refunds</a>
+      <a href="/data-deletion.html">Data Deletion</a>
+      <a href="/newsletter/">Newsletter</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const intro = document.getElementById('intro');
+  const name = document.getElementById('intro-name');
+  const sub = document.getElementById('intro-sub');
+  const progress = document.getElementById('progress');
+  const choice = document.getElementById('intro-choice');
+  const video = document.getElementById('intro-video');
+  const frame = document.getElementById('youtube-frame');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function later(fn, ms) {
+    setTimeout(fn, ms);
+  }
+
+  function showBrand(value) {
+    name.classList.remove('show');
+    sub.classList.remove('show');
+    later(() => {
+      name.textContent = value;
+      name.classList.add('show');
+      sub.classList.add('show');
+      progress.style.width = '100%';
+    }, 80);
+  }
+
+  function finishSequence() {
+    choice.classList.add('show');
+    document.querySelector('.intro-progress').style.display = 'none';
+  }
+
+  function enterHome() {
+    frame.src = '';
+    intro.classList.add('hidden');
+  }
+
+  if (reduced) {
+    showBrand('LAiSON');
+    finishSequence();
+  } else {
+    showBrand('lucysflock.com');
+    later(() => {
+      progress.style.width = '0';
+      showBrand('toad.com');
+    }, 2400);
+    later(() => {
+      name.classList.remove('show');
+      sub.classList.remove('show');
+    }, 4700);
+    later(finishSequence, 5400);
+  }
+
+  document.getElementById('skip-intro').addEventListener('click', enterHome);
+  document.getElementById('continue-home').addEventListener('click', enterHome);
+  document.getElementById('video-continue').addEventListener('click', enterHome);
+
+  document.getElementById('play-video').addEventListener('click', () => {
+    video.classList.add('show');
+    frame.src = 'https://www.youtube-nocookie.com/embed/CDsIlAXWORw?autoplay=1&rel=0';
+    document.getElementById('play-video').style.display = 'none';
+  });
+
+  document.getElementById('visit-count').textContent =
+    String((Number(localStorage.getItem('laison-local-visits')) || 0) + 1).padStart(6, '0');
+
+  localStorage.setItem(
+    'laison-local-visits',
+    String((Number(localStorage.getItem('laison-local-visits')) || 0) + 1)
+  );
+
+  function updateClock() {
+    document.getElementById('clock').textContent =
+      new Date().toLocaleTimeString('en-US', {hour12:false});
+  }
+
+  updateClock();
+  setInterval(updateClock, 1000);
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
